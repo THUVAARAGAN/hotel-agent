@@ -1,6 +1,10 @@
 import requests
+import os
+from dotenv import load_dotenv
 
-GOOGLE_API_KEY = "AIzaSyBnTtu2eyAqOxssyyOtU5bEBA4XkoRzuok"
+load_dotenv()
+
+GOOGLE_API_KEY = os.getenv("GOOGLE_MAP_API")
 
 def distance_between_addresses(origin, destination, mode="driving"):
     url = "https://maps.googleapis.com/maps/api/distancematrix/json"
