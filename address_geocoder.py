@@ -1,6 +1,10 @@
 import requests
+import os
+from dotenv import load_dotenv
 
-GOOGLE_API_KEY = "AIzaSyBnTtu2eyAqOxssyyOtU5bEBA4XkoRzuok"
+load_dotenv()
+
+GOOGLE_API_KEY = os.getenv("GOOGLE_MAP_API")
 
 def correct_address(address, country=None):
     url = "https://maps.googleapis.com/maps/api/geocode/json"
